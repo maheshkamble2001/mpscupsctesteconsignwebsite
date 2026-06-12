@@ -32,7 +32,7 @@ export function Navbar() {
         <Link href="#pricing" className="text-slate-500 hover:text-slate-900 font-medium text-sm transition-colors">
           Pricing
         </Link>
-        <Link href="#dashboard" className="text-slate-500 hover:text-slate-900 font-medium text-sm transition-colors">
+        <Link to="/dashboards/home" className="text-slate-500 hover:text-slate-900 font-medium text-sm transition-colors">
           Dashboard
         </Link>
         <Link href="#admin" className="text-slate-500 hover:text-slate-900 font-medium text-sm transition-colors">
