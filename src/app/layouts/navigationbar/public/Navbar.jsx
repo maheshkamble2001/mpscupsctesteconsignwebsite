@@ -47,7 +47,7 @@ export function Navbar() {
         </Link>
         
         {/* Pill-shaped Golden-Orange Button (Matching format) */}
-        <Link className="bg-[#FF9F1C] hover:bg-[#F09210] text-black font-semibold px-5 py-2 rounded-full text-sm shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-[1px]">
+        <Link to={"/exam/test"} className="bg-[#FF9F1C] hover:bg-[#F09210] text-black font-semibold px-5 py-2 rounded-full text-sm shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-[1px]">
           Start Mock
         </Link>
       </div>

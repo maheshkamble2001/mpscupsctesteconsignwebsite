@@ -32,7 +32,7 @@ export default function StudentAuthGuard() {
     return (
       <Navigate
         // to={`/login?${REDIRECT_URL_KEY}=${encodeURIComponent(redirectPath)}`}
-         to={`/home`}
+         to={`/login`}
         replace
       />
     );

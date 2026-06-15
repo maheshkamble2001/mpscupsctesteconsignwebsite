@@ -10,6 +10,7 @@ import { ghostRoutes } from "./ghost";
 import { publicRoutes } from "./public";
 import { studentProtected } from "./studentProtected";
 import { studentPublic } from "./studentPublic";
+import { examProtected } from "./examProtected";
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +20,7 @@ const router = createBrowserRouter([
     Component: Root,
     hydrateFallbackElement: <SplashScreen />,
     ErrorBoundary: RootErrorBoundary,
-    children: [ ghostRoutes,studentPublic, publicRoutes,studentProtected,protectedRoutes],
+    children: [ ghostRoutes,studentPublic, publicRoutes,studentProtected,protectedRoutes,examProtected],
   },
 ]);
 

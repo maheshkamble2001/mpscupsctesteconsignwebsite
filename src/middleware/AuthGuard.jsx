@@ -26,6 +26,7 @@ export default function AuthGuard() {
     !!email &&
     !!role;
 
+  // if (!isValidSession && !location.pathname.includes("/login")) {
   if (!isValidSession && !location.pathname.includes("/login")) {
     const redirectPath = location.pathname + location.search;
 
