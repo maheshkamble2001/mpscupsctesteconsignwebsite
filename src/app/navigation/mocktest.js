@@ -1,29 +1,19 @@
-import {  ChartBarIcon,   } from '@heroicons/react/24/outline';
+import { ChartBarIcon } from '@heroicons/react/24/outline'
 import { NAV_TYPE_ROOT, NAV_TYPE_ITEM } from 'constants/app.constant'
 import { Building2, UserCircle2Icon, } from 'lucide-react';
 
-const ROOT_DASHBOARDS = '/clientmanagement'
+const ROOT_DASHBOARDS = '/mocktest'
 
 const path = (root, item) => `${root}${item}`;
 
-export const clientmanagement = {
-    id: 'clientmanagement',
+export const mocktestNav = {
+    id: 'mocks',
     type: NAV_TYPE_ROOT,
-    role: 700000,
-    path: '/clientmanagement',
-    title: 'Client Management',
+    role: 100000,
+    path: '/student/mocks',
+    title: 'Mock Test',
     Icon: UserCircle2Icon,
     childs: [
-        {
-            id: 'clientmanagement.producer-subscriptions',
-            path: path(ROOT_DASHBOARDS, '/producer-subscriptions'),
-            type: NAV_TYPE_ITEM,
-            role: 700001,
-            title: "Producer Subscriptions",
-            Icon: ChartBarIcon,
-        },
-      
-      
+        
     ]
-    
 }

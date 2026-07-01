@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { LockClosedIcon, UserIcon, EyeIcon, EyeSlashIcon, ArrowLeftIcon } from "@heroicons/react/24/outline";
+import {
+  LockClosedIcon,
+  UserIcon,
+  EyeIcon,
+  EyeSlashIcon,
+  ArrowLeftIcon,
+} from "@heroicons/react/24/outline";
 import { AcademicCapIcon } from "@heroicons/react/24/solid";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
@@ -12,7 +18,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import app from "configs/firebaseconfig";
 
 // --- Local & Custom In-built UI Imports ---
-import { Button, Input } from "components/ui"; 
+import { Button, Input } from "components/ui";
 import { useAuthContext } from "app/contexts/auth/context";
 import { schema } from "./schema";
 import { Page } from "components/shared/Page";
@@ -21,10 +27,22 @@ import { fixedEncrypt } from "configs/encryption";
 // --- Styled Google Icon ---
 const GoogleIcon = () => (
   <svg className="mr-3 h-5 w-5 flex-shrink-0" viewBox="0 0 48 48">
-    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+    <path
+      fill="#EA4335"
+      d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+    />
+    <path
+      fill="#4285F4"
+      d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+    />
+    <path
+      fill="#FBBC05"
+      d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+    />
+    <path
+      fill="#34A853"
+      d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+    />
   </svg>
 );
 
@@ -34,7 +52,11 @@ export default function SignIn() {
   const { login, googleLogin } = useAuthContext();
   const navigate = useNavigate();
 
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
     resolver: yupResolver(schema),
     defaultValues: { username: "", password: "" },
   });
@@ -43,12 +65,15 @@ export default function SignIn() {
   const onSubmit = async (data) => {
     setIsLoading(true);
     try {
-      const response = await login({ username: data.username, password: fixedEncrypt(data.password) });
+      const response = await login({
+        username: data.username,
+        password: fixedEncrypt(data.password),
+      });
       if (response?.code === 200) {
         toast.success(response?.message || "Login Successful");
-        navigate("/dashboards/home", { replace: true });
-        
         // navigate("/student/home", { replace: true });
+
+        navigate("/public/home", { replace: true });
       } else {
         toast.error(response?.message || "Invalid credentials");
         setIsLoading(false);
@@ -63,7 +88,7 @@ export default function SignIn() {
   const handleGoogleSignIn = async () => {
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
-    
+
     try {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
@@ -93,19 +118,20 @@ export default function SignIn() {
 
   return (
     <Page title="Admin Login">
-      <main className="min-h-screen flex w-full bg-white">
-        
+      <main className="flex min-h-screen w-full bg-white">
         {/* LEFT SIDE: Brand Presentation (Hidden on small screens) */}
-        <div className="hidden lg:flex w-1/2 bg-[#0A0E17] flex-col justify-between p-12 relative overflow-hidden">
+        <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-[#0A0E17] p-12 lg:flex">
           {/* Subtle Background Pattern */}
           <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(245,165,36,0.05)_1px,transparent_1px)] [background-size:24px_24px] opacity-60" />
-          
-          <div className="relative z-10 flex items-center justify-between w-full">
+
+          <div className="relative z-10 flex w-full items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5A524] shadow-lg">
                 <AcademicCapIcon className="h-6 w-6 text-[#0A0E17]" />
               </div>
-              <span className="text-xl font-bold tracking-wide text-white">Mock Test</span>
+              <span className="text-xl font-bold tracking-wide text-white">
+                Mock Test
+              </span>
             </div>
 
             {/* DESKTOP BACK BUTTON */}
@@ -121,11 +147,14 @@ export default function SignIn() {
           </div>
 
           <div className="relative z-10 max-w-md">
-            <h1 className="text-4xl font-black text-white leading-tight mb-4">
-              Empowering your <span className="text-[#F5A524]">preparation</span> journey.
+            <h1 className="mb-4 text-4xl leading-tight font-black text-white">
+              Empowering your{" "}
+              <span className="text-[#F5A524]">preparation</span> journey.
             </h1>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Access comprehensive test series, track your progress with advanced analytics, and achieve your goals with our industry-leading preparation platform.
+            <p className="text-sm leading-relaxed text-slate-400">
+              Access comprehensive test series, track your progress with
+              advanced analytics, and achieve your goals with our
+              industry-leading preparation platform.
             </p>
           </div>
 
@@ -137,15 +166,16 @@ export default function SignIn() {
         </div>
 
         {/* RIGHT SIDE: Login Form */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 relative">
-          
+        <div className="relative flex w-full items-center justify-center p-6 sm:p-12 lg:w-1/2">
           {/* MOBILE HEADER: Logo & Mobile Back Button */}
-          <div className="absolute top-8 left-6 sm:left-12 right-6 sm:right-12 flex lg:hidden items-center justify-between">
+          <div className="absolute top-8 right-6 left-6 flex items-center justify-between sm:right-12 sm:left-12 lg:hidden">
             <div className="flex items-center gap-3">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5A524]">
                 <AcademicCapIcon className="h-5 w-5 text-[#0A0E17]" />
               </div>
-              <span className="text-lg font-bold tracking-wide text-slate-900">Mock Test</span>
+              <span className="text-lg font-bold tracking-wide text-slate-900">
+                Mock Test
+              </span>
             </div>
 
             {/* MOBILE BACK BUTTON */}
@@ -162,10 +192,10 @@ export default function SignIn() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="w-full max-w-[420px] mt-12 lg:mt-0"
+            className="mt-12 w-full max-w-[420px] lg:mt-0"
           >
             <div className="mb-10">
-              <h2 className="text-3xl font-black tracking-tight text-slate-900 mb-2">
+              <h2 className="mb-2 text-3xl font-black tracking-tight text-slate-900">
                 Welcome back
               </h2>
               <p className="text-sm font-medium text-slate-500">
@@ -174,10 +204,11 @@ export default function SignIn() {
             </div>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-              
               {/* Username Input */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Username</label>
+                <label className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+                  Username
+                </label>
                 <Input
                   placeholder="Enter your username"
                   className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-slate-900 transition-all focus:border-[#F5A524] focus:bg-white focus:ring-4 focus:ring-[#F5A524]/10"
@@ -189,7 +220,9 @@ export default function SignIn() {
 
               {/* Password Input */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Password</label>
+                <label className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+                  Password
+                </label>
                 <Input
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
@@ -218,7 +251,7 @@ export default function SignIn() {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="h-12 w-full rounded-xl bg-[#F5A524] text-sm font-bold text-[#0A0E17] transition-all hover:bg-[#e09621] active:scale-[0.99] disabled:opacity-70 shadow-lg shadow-[#F5A524]/20"
+                  className="h-12 w-full rounded-xl bg-[#F5A524] text-sm font-bold text-[#0A0E17] shadow-lg shadow-[#F5A524]/20 transition-all hover:bg-[#e09621] active:scale-[0.99] disabled:opacity-70"
                 >
                   {isLoading ? "SIGNING IN..." : "SIGN IN"}
                 </Button>
@@ -227,7 +260,9 @@ export default function SignIn() {
               {/* Divider */}
               <div className="flex items-center gap-4 py-3">
                 <div className="h-[1px] flex-1 bg-slate-200" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">or</span>
+                <span className="text-[10px] font-bold tracking-widest text-slate-400 uppercase">
+                  or
+                </span>
                 <div className="h-[1px] flex-1 bg-slate-200" />
               </div>
 
@@ -262,7 +297,7 @@ export default function SignIn() {
                     <AcademicCapIcon className="h-6 w-6 text-[#F5A524]" />
                   </div>
                 </div>
-                <p className="mt-6 font-bold tracking-widest text-[#F5A524] animate-pulse text-xs uppercase">
+                <p className="mt-6 animate-pulse text-xs font-bold tracking-widest text-[#F5A524] uppercase">
                   Authenticating
                 </p>
               </div>

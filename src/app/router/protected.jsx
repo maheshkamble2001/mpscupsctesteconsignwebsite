@@ -32,7 +32,7 @@ const protectedRoutes = {
 
                 return {
                   Component: () => (
-                    <RoleGuard userAllowRole={200000}>
+                    <RoleGuard userAllowRole={100000}>
                       <CurrentPage />
                     </RoleGuard>
                   ),
@@ -56,7 +56,54 @@ const protectedRoutes = {
 
                 return {
                   Component: () => (
-                    <RoleGuard userAllowRole={200000}>
+                    <RoleGuard userAllowRole={100000}>
+                      <CurrentPage />
+                    </RoleGuard>
+                  ),
+                };
+              },
+            },
+
+            {
+              path: "analytics",
+              lazy: async () => {
+                const CurrentPage = (await import("app/pages/Analytics/index"))
+                  .default;
+
+                return {
+                  Component: () => (
+                    <RoleGuard userAllowRole={100000}>
+                      <CurrentPage />
+                    </RoleGuard>
+                  ),
+                };
+              },
+            },
+            {
+              path: "tests",
+              lazy: async () => {
+                const CurrentPage = (await import("app/pages/exam/MockTestList/index"))
+                  .default;
+
+                return {
+                  Component: () => (
+                    <RoleGuard userAllowRole={100000}>
+                      <CurrentPage />
+                    </RoleGuard>
+                  ),
+                };
+              },
+            },
+
+            {
+              path: "mocks",
+              lazy: async () => {
+                const CurrentPage = (await import("app/pages/mock/index"))
+                  .default;
+
+                return {
+                  Component: () => (
+                    <RoleGuard userAllowRole={100000}>
                       <CurrentPage />
                     </RoleGuard>
                   ),

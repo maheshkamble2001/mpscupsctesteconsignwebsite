@@ -8,31 +8,31 @@ const MainDashboard = () => {
   // 1. Core Analytics Summary Cards
   const summaryCards = [
     {
-      title: "MRR",
-      value: "₹18.4L",
+      title: "Tests attempted",
+      value: "47",
       icon: "text-slate-400",
-      change: "+12.4% MoM",
+      change: "+6 this week",
       isPositive: true,
     },
     {
-      title: "ACTIVE USERS",
-      value: "2,40,128",
+      title: "Average score",
+      value: "112/200",
       icon: Users,
-      change: "+8,420 / wk",
+      change: "+8 vs last",
       isPositive: true,
     },
     {
-      title: "TESTS LIVE",
-      value: "642",
+      title: "All-India rank",
+      value: "1248",
       icon: FileText,
-      change: "12 drafts",
+      change: "Top 4%",
       isPositive: true,
     },
     {
-      title: "PRO CONVERSIONS",
-      value: "9.8%",
+      title: "Accuracy",
+      value: "67.8%",
       icon: ArrowUpRight,
-      change: "+1.2%",
+      change: "+2.1%",
       isPositive: true,
     },
   ];

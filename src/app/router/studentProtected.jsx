@@ -37,7 +37,7 @@ const studentProtected = {
 
                 return {
                   Component: () => (
-                    <RoleGuard userAllowRole={200000}>
+                    <RoleGuard userAllowRole={100000}>
                       <CurrentPage />
                     </RoleGuard>
                   ),

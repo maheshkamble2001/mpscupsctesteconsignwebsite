@@ -1,5 +1,5 @@
 import { encryptData, decryptData } from "../../configs/encryption";
-import { instance as axios } from "../../configs/axiosInstance";
+import { userInstance as axios } from "../../configs/axiosInstance";
 import Cookies from "js-cookie";
 const isEncryptionEnabled = import.meta.env.VITE_ENCRYPTION === "true";
 
@@ -8,10 +8,10 @@ export const getLogIn = async (data) => {
     ? { reqData: encryptData(data) }
     : data;
 
-  const response = await axios.post(`/login`, payload);
+  const response = await axios.post(`/student-login`, payload);
 
   return decryptData(response);
-};
+};                                                                                                                                                                                                                    
 
 // change password
 export const changePassword = async (data) => {

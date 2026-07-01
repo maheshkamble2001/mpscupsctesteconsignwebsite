@@ -9,7 +9,7 @@ const path = (root, item) => `${root}${item}`;
 export const dashboards = {
     id: 'dashboards',
     type: NAV_TYPE_ROOT,
-    role: 200000,
+    role: 100000,
     // 👇 root click karte hi home khulega
     path: path(ROOT_DASHBOARDS, '/home'),  
     title: 'Dashboard',

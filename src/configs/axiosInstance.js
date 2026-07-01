@@ -13,6 +13,10 @@ export const adminInstance = axios.create({
   baseURL: `${import.meta.env.VITE_API_URL}/admin`,
 });
 
+export const userInstance = axios.create({
+  baseURL: `${import.meta.env.VITE_API_URL}/user`,
+});
+
 export const setJwtToken = () => ({
   headers: {
     Authorization: "Bearer " + isLoggedIn(),

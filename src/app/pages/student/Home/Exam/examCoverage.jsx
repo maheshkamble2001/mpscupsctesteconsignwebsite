@@ -39,10 +39,10 @@ export function ExamCoverage() {
   return (
     // Yaha par background white (bg-white) kiya gaya hai jo puri screen width lega
     <section className="relative z-10 w-full bg-white py-24">
-      
+
       {/* Container jo content ko center mein align rakhega */}
       <div className="max-w-[1430px] mx-auto px-6 lg:px-12">
-        
+
         {/* Header Section - Text ab dark color ka hoga */}
         <div className="flex flex-col items-center text-center mb-16">
           <h3 className="text-[#FF9F1C] text-[11px] font-bold tracking-widest uppercase mb-4">
@@ -59,14 +59,14 @@ export function ExamCoverage() {
         {/* Cards Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {exams.map((exam, idx) => (
-            <div 
-              key={idx} 
+            <div
+              key={idx}
               // Cards ab white hain with soft shadows
               className="group relative bg-white rounded-[20px] p-6 border border-slate-200 hover:border-slate-300 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1.5 cursor-pointer overflow-hidden flex flex-col justify-between min-h-[150px]"
             >
               {/* Dynamic Top Color Bar */}
               <div className={`absolute top-0 left-0 right-0 h-1.5 ${exam.color}`}></div>
-              
+
               <div className="flex justify-between items-start mb-6 mt-1">
                 <div>
                   <h4 className="text-[22px] font-bold text-slate-900 mb-1.5">{exam.title}</h4>

@@ -27,10 +27,10 @@ const examProtected = {
                     children: [
                         {
                             index: true,
-                            element: <Navigate to="/exam/test" />,
+                            element: <Navigate to="/exam/take" />,
                         },
                         {
-                            path: "test",
+                            path: "take",
                             lazy: async () => {
                                 const CurrentPage = (await import("app/pages/exam/MockTest/index"))
                                     .default;
