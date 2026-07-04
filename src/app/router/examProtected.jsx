@@ -42,6 +42,19 @@ const examProtected = {
                                 };
                             },
                         },
+                        {
+                            path: "instruction",
+                            lazy: async () => {
+                                const CurrentPage = (await import("app/pages/exam/MockTest/examInstruction"))
+                                    .default;
+
+                                return {
+                                    Component: () => (
+                                        <CurrentPage />
+                                    ),
+                                };
+                            },
+                        },
                     ],
                 },
 
